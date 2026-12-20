@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { getBooks, getBookById } from "./utils/handleRequest.js";
+import { getBooks } from "./handlers/getBooks.js";
+import { getBookById } from "./handlers/getBookById.js";
 
 export async function handleResponse(
   req: IncomingMessage,
