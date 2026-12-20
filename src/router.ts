@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { getBooks } from "./utils/handleRequest.js";
+import { getBooks, getBookById } from "./utils/handleRequest.js";
 
 export async function handleResponse(
   req: IncomingMessage,
@@ -14,5 +14,13 @@ export async function handleResponse(
     if (req.method === "GET") {
       await getBooks(res, __dirname, queryObj);
     }
+  } else if (urlObj.pathname.startsWith("/api/books/")) {
+    const id = urlObj.pathname.split("/").pop();
+    if (req.method === "GET") {
+      await getBookById(res, __dirname, id);
+    }
+    // else if (req.method === "DELETE") {
+    //   await deleteBook(res, id, __dirname);
+    // }
   }
 }
